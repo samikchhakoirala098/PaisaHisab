@@ -16,46 +16,49 @@ class LoginPage extends StatelessWidget {
           children: [
             const SizedBox(height: 50),
 
-  
+            // logo and name
             Center(
               child: Column(
                 children: [
-                  Image.asset('assets/images/logo_green.jpg', width: 70, height: 70),
-                  const SizedBox(height: 10),
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(18),
+                    child: Image.asset('assets/images/logo_green.jpg', width: 80, height: 80),
+                  ),
+                  const SizedBox(height: 12),
                   const Text(
                     'Paisa Hisab',
-                    style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
-                  ),
-                  const Text(
-                    'Track your money in Rs',
-                    style: TextStyle(color: Colors.grey),
+                    style: TextStyle(fontSize: 26, fontWeight: FontWeight.bold),
                   ),
                 ],
               ),
             ),
-            const SizedBox(height: 40),
+            const SizedBox(height: 36),
 
             const Text(
-              'Log In',
-              style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+              'Welcome back!',
+              style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
             ),
-            const SizedBox(height: 20),
+            const Text(
+              'Log in to continue tracking your money',
+              style: TextStyle(color: Colors.grey),
+            ),
+            const SizedBox(height: 24),
 
- 
+            // email box
             const TextField(
               decoration: InputDecoration(
                 labelText: 'Email or phone',
-                border: OutlineInputBorder(),
+                prefixIcon: Icon(Icons.email_outlined),
               ),
             ),
             const SizedBox(height: 16),
 
-          
+            // password box
             const TextField(
               obscureText: true,
               decoration: InputDecoration(
                 labelText: 'Password',
-                border: OutlineInputBorder(),
+                prefixIcon: Icon(Icons.lock_outline),
               ),
             ),
 
@@ -68,6 +71,7 @@ class LoginPage extends StatelessWidget {
             ),
             const SizedBox(height: 10),
 
+            // login button
             ElevatedButton(
               onPressed: () {
                 Navigator.pushReplacement(
@@ -79,30 +83,40 @@ class LoginPage extends StatelessWidget {
             ),
             const SizedBox(height: 20),
 
-            const Center(child: Text('or')),
+            const Row(
+              children: [
+                Expanded(child: Divider()),
+                Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 10),
+                  child: Text('or', style: TextStyle(color: Colors.grey)),
+                ),
+                Expanded(child: Divider()),
+              ],
+            ),
             const SizedBox(height: 20),
 
-            
+            // google button
             SizedBox(
               width: double.infinity,
-              height: 50,
-              child: OutlinedButton(
+              height: 52,
+              child: OutlinedButton.icon(
                 onPressed: () {
                   Navigator.pushReplacement(
                     context,
                     MaterialPageRoute(builder: (context) => const DashboardPage()),
                   );
                 },
-                child: const Text('Continue with Google'),
+                icon: const Icon(Icons.g_mobiledata, size: 32),
+                label: const Text('Continue with Google'),
               ),
             ),
             const SizedBox(height: 20),
 
-          
+            // go to sign up
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                const Text('New here?'),
+                const Text("Don't have an account?"),
                 TextButton(
                   onPressed: () {
                     Navigator.push(
@@ -110,7 +124,7 @@ class LoginPage extends StatelessWidget {
                       MaterialPageRoute(builder: (context) => const SignupPage()),
                     );
                   },
-                  child: const Text('Sign up'),
+                  child: const Text('Sign up', style: TextStyle(fontWeight: FontWeight.bold)),
                 ),
               ],
             ),

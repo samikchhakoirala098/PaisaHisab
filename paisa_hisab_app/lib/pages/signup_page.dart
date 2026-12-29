@@ -8,19 +8,26 @@ class SignupPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
-      appBar: AppBar(
-        backgroundColor: Colors.white,
-        title: const Text('Create Account'),
-      ),
+      appBar: AppBar(backgroundColor: Colors.white),
       body: SingleChildScrollView(
-        padding: const EdgeInsets.all(24),
+        padding: const EdgeInsets.symmetric(horizontal: 24),
         child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-  
+            const Text(
+              'Create Account',
+              style: TextStyle(fontSize: 26, fontWeight: FontWeight.bold),
+            ),
+            const Text(
+              'Start managing your money today',
+              style: TextStyle(color: Colors.grey),
+            ),
+            const SizedBox(height: 24),
+
             const TextField(
               decoration: InputDecoration(
                 labelText: 'Full name',
-                border: OutlineInputBorder(),
+                prefixIcon: Icon(Icons.person_outline),
               ),
             ),
             const SizedBox(height: 16),
@@ -28,7 +35,7 @@ class SignupPage extends StatelessWidget {
             const TextField(
               decoration: InputDecoration(
                 labelText: 'Email',
-                border: OutlineInputBorder(),
+                prefixIcon: Icon(Icons.email_outlined),
               ),
             ),
             const SizedBox(height: 16),
@@ -37,37 +44,30 @@ class SignupPage extends StatelessWidget {
               keyboardType: TextInputType.phone,
               decoration: InputDecoration(
                 labelText: 'Phone number',
-                border: OutlineInputBorder(),
+                prefixIcon: Icon(Icons.phone_outlined),
               ),
             ),
             const SizedBox(height: 16),
 
-            
             const TextField(
               obscureText: true,
               decoration: InputDecoration(
                 labelText: 'Password',
-                border: OutlineInputBorder(),
+                prefixIcon: Icon(Icons.lock_outline),
               ),
             ),
             const SizedBox(height: 16),
 
-        
             const TextField(
               obscureText: true,
               decoration: InputDecoration(
                 labelText: 'Confirm password',
-                border: OutlineInputBorder(),
+                prefixIcon: Icon(Icons.lock_outline),
               ),
             ),
-            const SizedBox(height: 16),
+            const SizedBox(height: 24),
 
-            const Text(
-              'By signing up you agree to the Terms & Privacy',
-              style: TextStyle(color: Colors.grey),
-            ),
-            const SizedBox(height: 20),
-
+            // sign up button
             ElevatedButton(
               onPressed: () {
                 Navigator.pushReplacement(
@@ -77,9 +77,9 @@ class SignupPage extends StatelessWidget {
               },
               child: const Text('SIGN UP'),
             ),
-            const SizedBox(height: 20),
+            const SizedBox(height: 16),
 
-     
+            // back to login
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
@@ -88,10 +88,11 @@ class SignupPage extends StatelessWidget {
                   onPressed: () {
                     Navigator.pop(context);
                   },
-                  child: const Text('Log in'),
+                  child: const Text('Log in', style: TextStyle(fontWeight: FontWeight.bold)),
                 ),
               ],
             ),
+            const SizedBox(height: 24),
           ],
         ),
       ),

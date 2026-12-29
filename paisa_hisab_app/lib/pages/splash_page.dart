@@ -14,6 +14,7 @@ class _SplashPageState extends State<SplashPage> {
   void initState() {
     super.initState();
 
+ 
     Timer(const Duration(seconds: 3), () {
       Navigator.pushReplacement(
         context,
@@ -30,22 +31,28 @@ class _SplashPageState extends State<SplashPage> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Image.asset('assets/images/logo_green.jpg', width: 120, height: 120),
-            const SizedBox(height: 20),
-            const Text(
-              'Paisa Hisab',
-              style: TextStyle(
+           
+            Container(
+              padding: const EdgeInsets.all(12),
+              decoration: BoxDecoration(
                 color: Colors.white,
-                fontSize: 30,
-                fontWeight: FontWeight.bold,
+                borderRadius: BorderRadius.circular(28),
+              ),
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(20),
+                child: Image.asset('assets/images/logo_green.jpg', width: 100, height: 100),
               ),
             ),
-            const SizedBox(height: 8),
+            const SizedBox(height: 24),
             const Text(
-              'Track every rupee',
-              style: TextStyle(color: Colors.white70, fontSize: 16),
+              'Paisa Hisab',
+              style: TextStyle(color: Colors.white, fontSize: 32, fontWeight: FontWeight.bold),
             ),
-            const SizedBox(height: 40),
+            const Text(
+              'Track every rupee, save more',
+              style: TextStyle(color: Colors.white70, fontSize: 15),
+            ),
+            const SizedBox(height: 50),
             const CircularProgressIndicator(color: Colors.white),
           ],
         ),
