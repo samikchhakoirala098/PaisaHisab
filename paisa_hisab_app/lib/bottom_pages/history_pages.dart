@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:paisa_hisab_app/models/dummy_data.dart';
-import 'package:paisa_hisab_app/bottom_pages/home_pages.dart';
+import 'package:paisa_hisab_app/widgets/transaction_tile.dart';
 
 class HistoryPage extends StatelessWidget {
   const HistoryPage({super.key});
